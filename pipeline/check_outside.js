@@ -12,7 +12,7 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const siteFiles = ['site/app.js', 'site/index.html'];
 const site = siteFiles.map(read).join('\n');
 const { facts, formPages } = JSON.parse(read('pipeline/outside_facts.json'));
-const UA = 'Mozilla/5.0 (compatible; StreetsFirstFactCheck/1.0; +https://streetsfirst.org)';
+const UA = 'Mozilla/5.0 (compatible; StreetsFirstFactCheck/1.0)';
 
 // A page's readable text: tags and entities out, spaces collapsed.
 const text = html => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
